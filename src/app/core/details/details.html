@@ -1,0 +1,30 @@
+<!-- Details page — shows full information about a single suggestion -->
+<div class="details-container">
+  <div class="details-card">
+
+    <!-- Header: status badge, title, category, and date -->
+    <div class="details-header">
+      <span class="status-badge" [ngClass]="'status-' + (suggestionStatus || 'en_attente').replace(' ', '_')">{{ suggestionStatus }}</span>
+      <h1 class="details-title">{{ suggestionTitle }}</h1>
+      <div class="details-meta">
+        <span class="category">{{ suggestionCategory }}</span>
+        <span class="date" *ngIf="suggestionDate">{{ suggestionDate | date:'dd MMM yyyy' }}</span>
+      </div>
+    </div>
+    
+    <!-- Body: suggestion description -->
+    <div class="details-body">
+      <h3>Description</h3>
+      <p>{{ suggestionDescription }}</p>
+    </div>
+
+    <!-- Footer: likes count and back button -->
+    <div class="details-footer">
+      <div class="likes-count">
+        ❤️ {{ suggestionLikes }} Likes
+      </div>
+      <button class="btn-back" (click)="goBackToList()">← Retour à la liste</button>
+    </div>
+
+  </div>
+</div>

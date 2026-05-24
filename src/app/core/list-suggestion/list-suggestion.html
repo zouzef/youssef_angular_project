@@ -1,0 +1,63 @@
+<!-- Suggestions list page — displays all suggestions with search, like, and favourites -->
+<div class="suggestions-container">
+
+  <!-- Search bar and "Add" button section -->
+  <header class="search-section">
+    <h1 class="title-main">Liste des suggestions</h1>
+    <div style="display: flex; gap: 1rem; align-items: center; justify-content: center;">
+      <input 
+        type="text" 
+        class="search-input" 
+        style="max-width: 400px;" 
+        placeholder="Rechercher une suggestion" 
+        [(ngModel)]="searchKeyword"
+      >
+      <a routerLink="ajouter" class="btn btn-add" style="text-decoration: none; white-space: nowrap;">+ Ajouter Suggestion</a>
+    </div>
+  </header>
+
+  <!-- Suggestion cards list -->
+  <div class="suggestions-list">
+    <div *ngFor="let suggestion of filteredSuggestions" class="suggestion-card">
+      <!-- Card header: title and category -->
+      <div class="suggestion-header">
+        <h3 class="suggestion-title">{{ suggestion.title }}</h3>
+        <div class="category-info">
+          <span class="category">{{ suggestion.category }}</span>
+        </div>
+      </div>
+      
+      <!-- Description -->
+      <p class="suggestion-desc">{{ suggestion.description }}</p>
+
+      <!-- Status badge -->
+      <div class="status-badge" [ngClass]="'status-' + (suggestion.status || 'en_attente').replace(' ', '_')">
+        {{ suggestion.status }}
+      </div>
+      
+      <!-- Actions: like, favourite, details -->
+      <footer class="actions">
+        <span style="font-weight: 600; flex-grow: 1; align-self: center; cursor: pointer;" (click)="likeSuggestion(suggestion)">❤️ {{ suggestion.nbLikes }} Likes</span>
+        
+        <button class="btn btn-details" style="margin-right: 10px;" (click)="addToFavourites(suggestion)">⭐ Favoris</button>
+
+        <!-- Link to the details page -->
+        <a [routerLink]="['detail', suggestion.id]" style="text-decoration: none;">
+          <button class="btn btn-details">Voir les détails ></button>
+        </a>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Favourites section — only shown when the user has favourites -->
+  <section class="favorites-section" *ngIf="favouriteSuggestions.length > 0">
+    <h2 class="favorites-title">Mes Favoris</h2>
+    <div class="suggestions-list">
+      <div *ngFor="let favourite of favouriteSuggestions" class="suggestion-card" style="padding: 1rem;">
+        <h3 style="margin: 0; font-size: 1.1rem;">{{ favourite.title }}</h3>
+        <span class="category" style="font-size: 0.8rem;">{{ favourite.category }}</span>
+      </div>
+    </div>
+  </section>
+
+</div>
